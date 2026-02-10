@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveen Rana - Associate Engineer | Full-Stack Developer</title>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon">
+
+  <style type="text/tailwindcss">
+    @theme {
+  
+      --color-dark-bg: #0f172a;
+      --color-slate-light: #f1f5f9;
+      --color-slate-dark: #1e293b;
+      --color-accent-blue: #3b82f6;
+      --color-accent-cyan: #06b6d4;
+      --color-accent-emerald: #10b981;
+      --color-text-primary: #0f172a;
+      --color-text-secondary: #475569;
+      --color-border: #e2e8f0;
+   
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    @layer base {
+      body {
+        @apply bg-slate-light text-text-primary font-sans;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        @apply font-bold;
+      }
+    }
+
+    @layer components {
+  
+      .divider-line {
+        @apply h-px bg-gradient-to-r from-transparent via-accent-blue to-transparent;
+      }
+
+  
+      .btn-primary {
+        @apply px-6 py-3 bg-accent-blue text-white font-semibold
+               transition-all duration-300 hover:bg-accent-blue/90 hover:shadow-lg
+               hover:-translate-y-0.5 active:scale-95 rounded-lg;
+      }
+
+      .btn-secondary {
+        @apply px-6 py-3 border-2 border-accent-blue text-accent-blue font-semibold
+               transition-all duration-300 hover:bg-accent-blue hover:text-white
+               hover:-translate-y-0.5 active:scale-95 rounded-lg;
+      }
+
+      .project-card {
+        @apply bg-white rounded-xl p-6 shadow-sm border border-border
+               hover:shadow-lg hover:border-accent-blue transition-all duration-300;
+      }
+
+      .tech-badge {
+        @apply inline-block bg-accent-blue/10 text-accent-blue px-3 py-1 rounded-full
+               text-sm font-medium font-mono border border-accent-blue/20;
+      }
+
+      .accent-underline {
+        @apply relative inline-block;
+      }
+
+      .accent-underline::after {
+        @apply absolute bottom-0 left-0 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan transition-all duration-300;
+        content: '';
+        width: 100%;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+        opacity: 0;
+      }
+
+      .fade-in-up-1 { animation-delay: 0.1s; }
+      .fade-in-up-2 { animation-delay: 0.2s; }
+      .fade-in-up-3 { animation-delay: 0.3s; }
+      .fade-in-up-4 { animation-delay: 0.4s; }
+
+      .code-highlight {
+        @apply bg-dark-bg text-slate-light rounded-lg p-4 font-mono text-sm overflow-x-auto border border-accent-blue/20;
+      }
+
+      .icon-circle {
+        @apply w-12 h-12 rounded-full bg-accent-blue/10 flex items-center justify-center text-accent-blue text-xl;
+      }
+    }
+  </style>
+</head>
+
+<body class="scroll-smooth">
+
+<!-- NAVIGATION HEADER -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-sm">
+  <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-accent-blue to-accent-cyan flex items-center justify-center">
+        <span class="text-white font-bold text-lg font-mono">NR</span>
+      </div>
+      <span class="text-lg font-bold text-text-primary hidden sm:block">Naveen Rana</span>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#about" class="text-text-secondary hover:text-accent-blue transition-colors">About</a>
+      <a href="#projects" class="text-text-secondary hover:text-accent-blue transition-colors">Projects</a>
+      <a href="#skills" class="text-text-secondary hover:text-accent-blue transition-colors">Skills</a>
+      <a href="#resume" class="text-text-secondary hover:text-accent-blue transition-colors">Resume</a>
+      <a href="#contact" class="text-text-secondary hover:text-accent-blue transition-colors">Contact</a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button id="hamburger" class="md:hidden text-2xl text-accent-blue hover:text-accent-cyan transition">
+      ☰
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="fixed inset-0 z-40 opacity-0 invisible transition-all duration-300" style="background-color: rgba(0, 0, 0, 0.5);">
+  <div class="fixed left-0 top-0 h-full w-64 bg-white z-50 transform -translate-x-full transition-transform duration-300 shadow-lg">
+    <button id="closeBtn" class="absolute top-6 right-6 text-2xl text-accent-blue hover:text-accent-cyan transition">✕</button>
+    
+    <nav class="pt-20 flex flex-col">
+      <a href="#about" class="menu-link px-6 py-3 text-lg font-medium text-text-primary hover:bg-accent-blue/5 transition-colors">About</a>
+      <a href="#projects" class="menu-link px-6 py-3 text-lg font-medium text-text-primary hover:bg-accent-blue/5 transition-colors">Projects</a>
+      <a href="#skills" class="menu-link px-6 py-3 text-lg font-medium text-text-primary hover:bg-accent-blue/5 transition-colors">Skills</a>
+      <a href="#resume" class="menu-link px-6 py-3 text-lg font-medium text-text-primary hover:bg-accent-blue/5 transition-colors">Resume</a>
+      <a href="#contact" class="menu-link px-6 py-3 text-lg font-medium text-text-primary hover:bg-accent-blue/5 transition-colors">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 py-16 md:py-24 lg:py-32">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 items-center">
+      
+      <div class="flex flex-col justify-center fade-in-up">
+        <p class="text-accent-blue font-mono font-bold text-sm mb-3 tracking-wide">Associate Engineer</p>
+        
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-text-primary mb-6 leading-tight">
+          Naveen Rana
+        </h1>
+        
+        <p class="text-lg text-text-secondary font-sans mb-8 max-w-xl leading-relaxed">
+          Associate Engineer specializing in React, JavaScript, and full-stack web development. Passionate about building responsive web applications and solving problems with clean code.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#projects"> <button class="btn-primary cursor-pointer">View My Work</button></a>
+         <a href="#resume">
+          <button class="btn-view-resume btn-secondary cursor-pointer">⬇️ Download Resume</button>
+         </a>
+        </div>
+      </div>
+
+      <div class="fade-in-up fade-in-up-2 relative">
+        <div class="relative w-full max-w-md mx-auto">
+          <!-- Decorative background shape -->
+          <div class="absolute inset-0 bg-accent-blue opacity-5 rounded-2xl transform -rotate-3"></div>
+          
+          <!-- Code block -->
+          <div class="code-highlight">
+            <div class="text-accent-cyan">const</div>
+            <div class="text-accent-emerald">developer</div>
+            <div class="text-text-secondary"> = {</div>
+            <div class="ml-4"><span class="text-accent-cyan">name:</span> <span class="text-accent-emerald">'Naveen Rana'</span>,</div>
+            <div class="ml-4"><span class="text-accent-cyan">role:</span> <span class="text-accent-emerald">'Associate Engineer'</span>,</div>
+            <div class="ml-4"><span class="text-accent-cyan">skills:</span> [<span class="text-accent-emerald">'React', 'JavaScript', 'Java'</span>],</div>
+            <div class="ml-4"><span class="text-accent-cyan">passionate:</span> <span class="text-accent-emerald">true</span></div>
+            <div class="text-text-secondary">};</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Decorative bottom accent -->
+  <div class="absolute bottom-0 left-0 right-0 h-px divider-line"></div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="bg-dark-bg py-16 md:py-24">
+  <div class="max-w-4xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-white mb-12 text-center">
+      <span class="accent-underline text-white">About Me</span>
+    </h2>
+
+    <div class="space-y-6 text-lg text-slate-light leading-relaxed">
+      <p class="fade-in-up">
+        I'm an Associate Engineer currently pursuing my Bachelor's degree in Computer Science at Chandigarh University, with an expected graduation in 2026. I have a strong foundation in software engineering principles and a passion for building modern web applications that solve real problems.
+      </p>
+
+      <p class="fade-in-up fade-in-up-1">
+        My expertise lies in full-stack development, with particular focus on React and JavaScript for front-end development, and Java for backend programming. I take pride in writing clean, maintainable code and creating responsive, user-friendly interfaces that work seamlessly across all devices.
+      </p>
+
+      <p class="fade-in-up fade-in-up-2">
+        I'm driven by a love of learning and problem-solving. Whether it's mastering a new framework, optimizing performance, or collaborating with teams, I approach every project with enthusiasm and attention to detail. When I'm not coding, you'll find me exploring new technologies or contributing to community projects.
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 fade-in-up fade-in-up-3">
+        <div class="bg-accent-blue/10 rounded-lg p-4 border border-accent-blue/20">
+          <p class="text-3xl font-bold text-accent-blue mb-1">3+</p>
+          <p class="text-slate-light text-sm">Projects Completed</p>
+        </div>
+        <div class="bg-accent-cyan/10 rounded-lg p-4 border border-accent-cyan/20">
+          <p class="text-3xl font-bold text-accent-cyan mb-1">1</p>
+          <p class="text-slate-light text-sm">SQL Certification</p>
+        </div>
+        <div class="bg-accent-emerald/10 rounded-lg p-4 border border-accent-emerald/20">
+          <p class="text-3xl font-bold text-accent-emerald mb-1">5+</p>
+          <p class="text-slate-light text-sm">Tech Skills</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" class="py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4 text-center">
+      <span class="accent-underline">Featured Projects</span>
+    </h2>
+    
+    <p class="text-center text-text-secondary text-lg mb-16 max-w-2xl mx-auto">
+      A showcase of my recent work demonstrating full-stack development capabilities and modern web technologies.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Project 1 -->
+      <div class="project-card fade-in-up">
+        <div class="mb-4">
+          <p class="text-sm font-mono text-accent-blue font-bold tracking-wider">PROJECT 01</p>
+          <h3 class="text-2xl font-bold text-text-primary mt-2 mb-3">Laundry Service Website</h3>
+        </div>
+        
+        <p class="text-text-secondary mb-6 leading-relaxed">
+          A responsive laundry service website built with modern React patterns and component-based architecture.
+        </p>
+
+        <div class="space-y-2 mb-6">
+          <p class="text-sm font-semibold text-text-primary">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-badge">React.js</span>
+            <span class="tech-badge">JavaScript</span>
+            <span class="tech-badge">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <ul class="text-sm text-text-secondary space-y-2 mb-6 border-l-2 border-accent-blue pl-4">
+          <li>✓ Component-based architecture with React Hooks</li>
+          <li>✓ Mobile-first responsive design</li>
+          <li>✓ Dynamic state management with useState & useEffect</li>
+        </ul>
+
+     
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card fade-in-up fade-in-up-1">
+        <div class="mb-4">
+          <p class="text-sm font-mono text-accent-cyan font-bold tracking-wider">PROJECT 02</p>
+          <h3 class="text-2xl font-bold text-text-primary mt-2 mb-3">Memory Card Game</h3>
+        </div>
+        
+        <p class="text-text-secondary mb-6 leading-relaxed">
+          Interactive browser-based memory game with smooth animations and real-time score tracking.
+        </p>
+
+        <div class="space-y-2 mb-6">
+          <p class="text-sm font-semibold text-text-primary">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript</span>
+          </div>
+        </div>
+
+        <ul class="text-sm text-text-secondary space-y-2 mb-6 border-l-2 border-accent-cyan pl-4">
+          <li>✓ DOM manipulation & event-driven programming</li>
+          <li>✓ Card-flip animations & transitions</li>
+          <li>✓ Cross-device responsive gameplay</li>
+        </ul>
+
+     
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card fade-in-up fade-in-up-2">
+        <div class="mb-4">
+          <p class="text-sm font-mono text-accent-emerald font-bold tracking-wider">PROJECT 03</p>
+          <h3 class="text-2xl font-bold text-text-primary mt-2 mb-3">Student Management System</h3>
+        </div>
+        
+        <p class="text-text-secondary mb-6 leading-relaxed">
+          Backend system for managing student records using object-oriented programming principles in Java.
+        </p>
+
+        <div class="space-y-2 mb-6">
+          <p class="text-sm font-semibold text-text-primary">Technologies:</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-badge">Java</span>
+            <span class="tech-badge">OOP</span>
+            <span class="tech-badge">Database</span>
+          </div>
+        </div>
+
+        <ul class="text-sm text-text-secondary space-y-2 mb-6 border-l-2 border-accent-emerald pl-4">
+          <li>✓ Encapsulation, inheritance & polymorphism</li>
+          <li>✓ Structured data management</li>
+          <li>✓ Clean, maintainable code architecture</li>
+        </ul>
+
+       
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS SECTION -->
+<section id="skills" class="bg-slate-dark py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 text-center">
+      <span class="accent-underline text-white">Technical Skills</span>
+    </h2>
+
+    <p class="text-center text-slate-light text-lg mb-16 max-w-2xl mx-auto">
+      A comprehensive toolkit for building modern, responsive web applications with clean code and best practices.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Programming Languages -->
+      <div class="bg-dark-bg rounded-xl p-8 border border-accent-blue/20 fade-in-up">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="icon-circle bg-accent-blue/10 text-accent-blue">
+            <span>{ }</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Programming Languages</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <span class="tech-badge">Java</span>
+          <span class="tech-badge">JavaScript</span>
+          <span class="tech-badge">HTML5</span>
+          <span class="tech-badge">CSS3</span>
+        </div>
+      </div>
+
+      <!-- Front-End Technologies -->
+      <div class="bg-dark-bg rounded-xl p-8 border border-accent-cyan/20 fade-in-up fade-in-up-1">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="icon-circle bg-accent-cyan/10 text-accent-cyan">
+            <span>⚛️</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Front-End</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <span class="tech-badge">React.js</span>
+          <span class="tech-badge">Tailwind CSS</span>
+          <span class="tech-badge">JavaScript ES6+</span>
+          <span class="tech-badge">DOM APIs</span>
+        </div>
+      </div>
+
+      <!-- Database & Tools -->
+      <div class="bg-dark-bg rounded-xl p-8 border border-accent-emerald/20 fade-in-up fade-in-up-2">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="icon-circle bg-accent-emerald/10 text-accent-emerald">
+            <span>🗄️</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Database & Backend</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <span class="tech-badge">MySQL</span>
+          <span class="tech-badge">SQL</span>
+          <span class="tech-badge">OOP Principles</span>
+          <span class="tech-badge">API Design</span>
+        </div>
+      </div>
+
+      <!-- Developer Tools -->
+      <div class="bg-dark-bg rounded-xl p-8 border border-accent-blue/20 fade-in-up fade-in-up-3">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="icon-circle bg-accent-blue/10 text-accent-blue">
+            <span>🛠️</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Developer Tools</h3>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <span class="tech-badge">Git/GitHub</span>
+          <span class="tech-badge">VS Code</span>
+          <span class="tech-badge">Linux</span>
+          <span class="tech-badge">REST APIs</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Core Competencies -->
+    <div class="mt-12 bg-gradient-to-r from-accent-blue/10 to-accent-cyan/10 rounded-xl p-8 border border-accent-blue/20 fade-in-up fade-in-up-4">
+      <h3 class="text-xl font-bold text-white mb-6">Core Competencies</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="flex items-center gap-2 text-white">
+          <span class="text-accent-blue">✓</span> Full-Stack Development
+        </div>
+        <div class="flex items-center gap-2 text-white">
+          <span class="text-accent-cyan">✓</span> Responsive Design
+        </div>
+        <div class="flex items-center gap-2 text-white">
+          <span class="text-accent-emerald">✓</span> Problem Solving
+        </div>
+        <div class="flex items-center gap-2 text-white">
+          <span class="text-accent-blue">✓</span> Team Collaboration
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS SECTION -->
+<section class="py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-text-primary mb-4 text-center">
+      <span class="accent-underline">Education & Certifications</span>
+    </h2>
+
+    <p class="text-center text-text-secondary text-lg mb-16 max-w-2xl mx-auto">
+      Continuous learning and professional development to stay current with industry standards.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      
+      <!-- Education -->
+      <div class="bg-white rounded-xl p-8 shadow-sm border border-border hover:shadow-lg transition-all fade-in-up">
+        <div class="flex items-start gap-4">
+          <div class="text-4xl">🎓</div>
+          <div class="flex-1">
+            <h3 class="text-2xl font-bold text-text-primary mb-2">Bachelor of Engineering</h3>
+            <p class="text-accent-blue font-semibold mb-2">Computer Science</p>
+            <p class="text-text-secondary mb-3">Chandigarh University</p>
+            <p class="text-sm text-text-secondary">Expected Graduation: 2026</p>
+            <p class="text-sm text-text-secondary mt-3">
+              <strong>Relevant Coursework:</strong> Data Structures, Algorithms, OOP, Database Management Systems
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="bg-white rounded-xl p-8 shadow-sm border border-border hover:shadow-lg transition-all fade-in-up fade-in-up-1">
+        <div class="flex items-start gap-4">
+          <div class="text-4xl">🏆</div>
+          <div class="flex-1">
+            <h3 class="text-2xl font-bold text-text-primary mb-4">Certifications</h3>
+            
+            <div class="space-y-4">
+              <div class="pb-4 border-b border-border last:border-b-0">
+                <p class="font-semibold text-text-primary">SQL (Intermediate)</p>
+                <p class="text-sm text-text-secondary">HackerRank</p>
+              </div>
+              
+              <div class="pb-4 border-b border-border last:border-b-0">
+                <p class="font-semibold text-text-primary">Responsive Web Development</p>
+                <p class="text-sm text-text-secondary">Demonstrated through multiple projects</p>
+              </div>
+
+              <div>
+                <p class="font-semibold text-text-primary">Full-Stack Development</p>
+                <p class="text-sm text-text-secondary">React, JavaScript & CSS expertise</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- RESUME SECTION -->
+<section id="resume" class="bg-slate-dark py-16 md:py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 text-center">
+      <span class="accent-underline text-white">Resume & Experience</span>
+    </h2>
+
+    <p class="text-center text-slate-light text-lg mb-12 max-w-2xl mx-auto">
+      Download or view my complete professional profile, including education, skills, and projects.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Resume Card -->
+      <div class="bg-dark-bg rounded-xl p-8 border border-accent-blue/20 hover:shadow-lg transition-all fade-in-up">
+        <div class="text-5xl mb-4 text-accent-blue">📄</div>
+        <h3 class="text-2xl font-bold text-white mb-4">Download Resume</h3>
+        <p class="text-slate-light mb-6">
+          Get a complete PDF of my resume with all education, skills, and project details.
+        </p>
+        <a href="./Naveen_Rana_Resume.pdf" target="_blank"> <button class="btn-view-resume cursor-pointer w-full bg-accent-blue text-white font-semibold py-2 rounded-lg hover:bg-accent-blue/90 transition ">
+          Open Resume
+        </button></a>
+       
+      </div>
+
+      <!-- Experience Card -->
+      <div class="bg-dark-bg rounded-xl p-8 border border-accent-cyan/20 hover:shadow-lg transition-all fade-in-up fade-in-up-1">
+        <div class="text-5xl mb-4 text-accent-cyan">⚙️</div>
+        <h3 class="text-2xl font-bold text-white mb-4">Technical Skills</h3>
+        <p class="text-slate-light mb-6">
+          Proficient in full-stack development with expertise in React, JavaScript, Java, and modern web technologies.
+        </p>
+        <div class="space-y-2 text-sm text-slate-light">
+          <p>✓ Frontend: React, JavaScript, HTML5, CSS3</p>
+          <p>✓ Backend: Java, SQL, MySQL</p>
+          <p>✓ Tools: Git, GitHub, VS Code, Linux</p>
+        </div>
+      </div>
+
+      <!-- Projects Card -->
+      <div class="bg-dark-bg rounded-xl p-8 border border-accent-emerald/20 hover:shadow-lg transition-all fade-in-up fade-in-up-2">
+        <div class="text-5xl mb-4 text-accent-emerald">🚀</div>
+        <h3 class="text-2xl font-bold text-white mb-4">Featured Projects</h3>
+        <p class="text-slate-light mb-6">
+          3+ completed projects showcasing full-stack development capabilities and modern web technologies.
+        </p>
+        <div class="space-y-2 text-sm text-slate-light">
+          <p>✓ Laundry Service Website (React)</p>
+          <p>✓ Memory Card Game (JavaScript)</p>
+          <p>✓ Student Management System (Java)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="mt-12 bg-gradient-to-r from-accent-blue/10 to-accent-cyan/10 rounded-xl p-8 border border-accent-blue/20">
+      <h3 class="text-2xl font-bold text-white mb-8 text-center">Quick Overview</h3>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+        <div>
+          <p class="text-3xl font-bold text-accent-blue mb-2">2026</p>
+          <p class="text-slate-light text-sm">Graduation Year</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-accent-cyan mb-2">3+</p>
+          <p class="text-slate-light text-sm">Projects</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-accent-emerald mb-2">5+</p>
+          <p class="text-slate-light text-sm">Tech Skills</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-accent-blue mb-2">1</p>
+          <p class="text-slate-light text-sm">Certification</p>
+        </div>
+        <div>
+          <p class="text-3xl font-bold text-accent-cyan mb-2">♾️</p>
+          <p class="text-slate-light text-sm">Passion</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="bg-dark-bg py-16 md:py-24">
+  <div class="max-w-2xl mx-auto px-6 text-center">
+    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+      Let's Work Together
+    </h2>
+
+    <p class="text-lg text-slate-light mb-10 leading-relaxed">
+      Whether you're looking for a developer to join your team or want to discuss your next project, I'd love to connect. Let's build something amazing together.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+      
+      <a href="#resume"><button class="btn-view-resume btn-secondary text-lg cursor-pointer">⬇️ Download Resume</button></a>
+      
+      <a href="mailto:naveen.rajpoot.rana@gmail.com" target="_blank" class="btn-secondary text-lg cursor-pointer hover:no-underline flex items-center justify-center gap-2">
+      Get In Touch
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mt-12">
+      <div class="fade-in-up">
+        <p class="text-3xl mb-2">📍</p>
+        <p class="text-slate-light font-semibold">Kangra, HP</p>
+        <p class="text-sm text-slate-light/70">Himachal Pradesh, India</p>
+      </div>
+
+      <div class="fade-in-up fade-in-up-1">
+        <p class="text-3xl mb-2">📧</p>
+        <p class="text-slate-light font-semibold">Email</p>
+        <a href="/cdn-cgi/l/email-protection#fe909f889b9b90d08c9f948e91918ad08c9f909fbe99939f9792d09d9193" class="text-sm text-accent-blue hover:text-accent-cyan">
+          <span class="__cf_email__" data-cfemail="1f717e697a7a71316d7e756f70706b316d7e717e5f78727e7673317c7072">[email&#160;protected]</span>
+        </a>
+      </div>
+
+      <div class="fade-in-up fade-in-up-2">
+        <p class="text-3xl mb-2">📱</p>
+        <p class="text-slate-light font-semibold">Phone</p>
+        <a href="tel:+917876193667" class="text-sm text-accent-blue hover:text-accent-cyan">
+          +91 7876193667
+        </a>
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-6 mt-12">
+      <a href="#projects" class="text-slate-light hover:text-accent-blue transition">
+        <span class="text-2xl">🔗</span>
+      </a>
+      <a href="#about" class="text-slate-light hover:text-accent-cyan transition">
+        <span class="text-2xl">💼</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-dark text-slate-light py-8 border-t border-border">
+  <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+    <p class="font-bold">Naveen Rana</p>
+    <p class="text-slate-light/80 text-sm">
+      Associate Engineer • Full-Stack Developer • Based in India
+    </p>
+    <div class="divider-line opacity-30 my-4"></div>
+</div>
+</footer>
+</body>
+<script src="script1.js"></script>
+</html>
